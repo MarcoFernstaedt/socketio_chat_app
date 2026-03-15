@@ -1,243 +1,215 @@
-# Real-Time Chat Application (React + Node + Socket.IO)
+# Real-Time Chat Application
 
-A production-grade real-time one-to-one messaging application built with a modern full-stack architecture, featuring secure authentication, optimistic UI rendering, online presence indicators, and scalable backend design. This project demonstrates how a professional chat platform is built using best practices across both frontend and backend.
+A production-grade real-time one-to-one messaging application built with a modern full-stack architecture. Features secure authentication, optimistic UI rendering, online presence indicators, and image messaging.
+
+![Screenshot](./frontend/public/screenshot-for-readme.png)
 
 ---
 
 ## Features
 
 ### Authentication & Security
-- Full authentication flow powered by **Arcjet**, including bot protection and rate limiting
+- Full authentication flow powered by **Arcjet** — bot protection and rate limiting
 - JWT-based auth stored in **HTTP-only cookies**
-- Password hashing using **bcryptjs**
-- Secure serialization via `toSafeUser` to ensure sensitive data never leaks
-- Robust global error handling with custom `AppError`
-- Protected REST routes + protected WebSocket connections
+- Password hashing via **bcryptjs**
+- `toSafeUser` serializer ensures sensitive fields never leak to the client
+- Global error handling with a custom `AppError` class
+- Protected REST routes and authenticated WebSocket connections
 
 ### Real-Time Messaging
-- Instant 1:1 messaging using **Socket.IO**
-- Server broadcasts online users in real time
-- Optimistic messaging: messages appear immediately and update when confirmed by the server
-- Graceful handling of connect/disconnect events
-- Avatar-based online/offline presence indicators
+- Instant 1:1 messaging via **Socket.IO**
+- Optimistic messages — appear immediately, confirmed on server response
+- Online/offline presence indicators updated in real time
+- Graceful connect/disconnect handling
 
 ### Image Messaging
-- Upload images through chat using Cloudinary
-- Real-time image delivery
-- Image preview directly in the chat bubble
+- Upload and send images via **Cloudinary**
+- Inline image preview within chat bubbles
 
 ### User Management
-- Contacts tab showing all users
-- Chats tab showing only active conversation partners
+- **Chats** tab — shows only active conversation partners
+- **Contacts** tab — shows all registered users
 - Live online status across the entire app
 
-### UX Enhancements
-- Toggleable notification sounds
+### UX
+- Fully responsive — phones, tablets, and desktops
+- Toggleable keyboard and notification sounds
 - LocalStorage persistence for user preferences
-- Smooth auto-scroll to bottom of new messages
-
-### Tech Stack
-
-**Frontend**
-- React + TypeScript + Vite  
-- Zustand for state management  
-- Axios for HTTP communication  
-- Socket.IO Client  
-- TailwindCSS + DaisyUI for UI  
-- Lucide icons  
-
-**Backend**
-- Node.js + Express  
-- MongoDB + Mongoose  
-- Socket.IO Server  
-- Cloudinary for file uploads  
-- Arcjet security  
-- JWT-based authentication  
-- Modular architecture with routes, controllers, middleware, and serializers  
+- Auto-scroll to the latest message
 
 ---
 
-## Folder Structure
+## Tech Stack
 
-project/
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | React, TypeScript, Vite, Zustand, Axios, Socket.IO Client, Tailwind CSS, DaisyUI, Lucide |
+| **Backend** | Node.js, Express, MongoDB, Mongoose, Socket.IO, Cloudinary, Arcjet, JWT |
+
+---
+
+## Project Structure
+
+```
 ├── backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   │   ├── auth.controller.ts
-│   │   │   └── messages.controller.ts
-│   │   ├── middleware/
-│   │   │   ├── auth.middleware.
-│   │   │   ├── arcjet.middleware.ts
-│   │   │   ├── error.ts
-│   │   │   └── socket.auth.middleware.ts
-│   │   ├── models/
-│   │   │   ├── User.ts
-│   │   │   └── Message.ts
-│   │   ├── lib/
-│   │   │   ├── AppError.ts
-│   │   │   ├── asyncHandler.ts
-│   │   │   ├── arcjet.ts
-│   │   │   ├── resend.ts
-│   │   │   ├── utils.ts
-│   │   │   ├── db.ts
-│   │   │   ├── socket.ts
-│   │   │   ├── cloudinary.ts
-│   │   │   ├── env.ts
-│   │   │   └── serializers/
-│   │   │       └── user.ts
-│   │   ├── routes/
-│   │   |   ├── auth.routes.ts
-│   │   |   ├── users.routes.ts
-│   │   |   └── messages.routes.ts
-│   |   └── app.ts
-│   ├── .env
+│   └── src/
+│       ├── controllers/
+│       │   ├── auth.controller.ts
+│       │   └── messages.controller.ts
+│       ├── middleware/
+│       │   ├── auth.middleware.ts
+│       │   ├── arcjet.middleware.ts
+│       │   ├── error.ts
+│       │   └── socket.auth.middleware.ts
+│       ├── models/
+│       │   ├── User.ts
+│       │   └── Message.ts
+│       ├── routes/
+│       │   ├── auth.routes.ts
+│       │   ├── users.routes.ts
+│       │   └── messages.routes.ts
+│       ├── lib/
+│       │   ├── AppError.ts
+│       │   ├── asyncHandler.ts
+│       │   ├── arcjet.ts
+│       │   ├── cloudinary.ts
+│       │   ├── db.ts
+│       │   ├── env.ts
+│       │   ├── resend.ts
+│       │   ├── socket.ts
+│       │   ├── utils.ts
+│       │   └── serializers/
+│       │       └── user.ts
+│       └── app.ts
 │
 └── frontend/
-├── src/
-│   ├── store/
-│   │   ├── useAuthStore.ts
-│   │   └── useChatStore.ts
-│   ├── components/
-│   │   ├── ChatContainer.tsx
-│   │   ├── ChatHeader.tsx
-│   │   ├── ChatList.tsx
-│   │   ├── ContactsList.tsx
-│   │   ├── MessageInput.tsx
-│   │   ├── NoConversationHistoryPlaceholder.tsx
-│   │   ├── MessageLoadingSkeleton.tsx
-│   │   ├── NoChatFound.tsx
-│   │   ├── PageLoader.tsx
-│   │   ├── ProfileHeader.tsx
-│   │   ├── UsersLoadingSkeleton.tsx
-│   │   └── NoChatHistoryPlaceholder.tsx
-│   ├── pages/
-│   │   ├── ChatsPage.tsx
-│   │   ├── LoginPage.tsx
-│   │   ├── SignUpPage.tsx
-│   ├── hooks/
-│   │   ├── useKyeboardSound.tsx
-│   │   ├── useForm.tsx
-│   ├── lib/
-│   │   ├── axios.tsx
-│   │   ├── error.tsx
-│   ├── App.tsx
-│   └── index.css
-├── index.html
-├── vite.config.ts
-└── .env
+    └── src/
+        ├── components/
+        │   ├── BorderAnimatedContainer.tsx
+        │   ├── ChatContainer.tsx
+        │   ├── ChatHeader.tsx
+        │   ├── ChatsList.tsx
+        │   ├── ContactsList.tsx
+        │   ├── MessageInput.tsx
+        │   ├── MessagesLoadingSkeleton.tsx
+        │   ├── NoChatHistoryPlaceholder.tsx
+        │   ├── NoChatsFound.tsx
+        │   ├── NoConversationPlaceholder.tsx
+        │   ├── PageLoader.tsx
+        │   ├── ProfileHeader.tsx
+        │   └── UsersLoadingSkeleton.tsx
+        ├── hooks/
+        │   ├── useForm.ts
+        │   └── useKeyboardSound.ts
+        ├── lib/
+        │   ├── axios.ts
+        │   └── error.ts
+        ├── pages/
+        │   ├── ChatPage.tsx
+        │   ├── LoginPage.tsx
+        │   └── SignUpPage.tsx
+        ├── store/
+        │   ├── useAuthStore.ts
+        │   └── useChatStore.ts
+        ├── App.tsx
+        └── index.css
+```
 
 ---
 
-## Backend Setup
+## Getting Started
 
-### Install Dependencies
+### Backend
+
+**1. Install dependencies**
 ```bash
 cd backend
 npm install
+```
 
-Environment Variables
-
-Create backend/.env:
-
+**2. Create `backend/.env`**
+```env
 PORT=3000
-NODE_ENV=development || production
-MONGO_URI=your_mongodb_connection
+NODE_ENV=development
+
+MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 
-RESEND_API_KEY=yourapikey
-EMAIL_FROM=sender
-EMAIL_FROM_NAME=sendername
+RESEND_API_KEY=your_resend_api_key
+EMAIL_FROM=sender@example.com
+EMAIL_FROM_NAME=YourAppName
 
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 
-ARCJET_API_KEY=
-ARCJET_ENV=http://localhost:5173
+ARCJET_API_KEY=your_arcjet_api_key
+ARCJET_ENV=development
 
-CLIENT_URL=http://localhost:3000/
+CLIENT_URL=http://localhost:5173
+```
 
-Start Backend
-
+**3. Start the server**
+```bash
 npm run dev
+```
 
+---
 
-⸻
+### Frontend
 
-🎨 Frontend Setup
-
-Install Dependencies
-
+**1. Install dependencies**
+```bash
 cd frontend
 npm install
+```
 
-Environment Variables
-
-Create frontend/.env:
-
+**2. Create `frontend/.env`**
+```env
 VITE_API_URL=http://localhost:3000
+```
 
-Start Frontend
-
+**3. Start the dev server**
+```bash
 npm run dev
+```
 
-
-⸻
+---
 
 ## Real-Time Events
 
-Incoming Events (Client Receives)
+### Server → Client
 
-Event	Description
-newMessage	Pushes a new real-time message
-getOnlineUsers	Array of all currently online user IDs
+| Event | Description |
+|-------|-------------|
+| `newMessage` | Delivers a new incoming message |
+| `getOnlineUsers` | Broadcasts the current list of online user IDs |
 
-Outgoing Events (Client Emits)
+### Client → Server
 
-Event	Description
-connect	Establish authenticated socket
-disconnect	Cleanup and broadcast disconnect
+| Event | Description |
+|-------|-------------|
+| `connect` | Establishes an authenticated socket connection |
+| `disconnect` | Triggers cleanup and broadcasts the user as offline |
 
+---
 
-⸻
+## Architecture
 
-## Architecture Summary
-	•	Fully typed (TypeScript everywhere)
-	•	Zustand controls:
-	•	Auth lifecycle
-	•	Chat messages
-	•	Online users
-	•	Socket subscriptions
-	•	SafeUser serializer ensures only whitelisted fields are returned
-	•	Real-time chat powered by fully authenticated Socket.IO server
-	•	Messages stored in MongoDB with senderId/receiverId indexing
-	•	Image uploads handled via Cloudinary
-	•	Middlewares ensure strict security:
-	•	Auth middleware
-	•	Arcjet middleware
-	•	Socket.IO auth middleware
+- **Fully typed** — TypeScript across the entire stack
+- **Zustand** manages auth lifecycle, chat messages, online users, and socket subscriptions
+- **SafeUser serializer** whitelists fields returned to the client, preventing data leaks
+- **Socket.IO** server requires a valid JWT on every connection
+- **Messages** stored in MongoDB with `senderId`/`receiverId` indexing
+- **Layered middleware** — auth, Arcjet rate-limiting, and socket auth run before any handler
 
-⸻
+---
 
-## Future Roadmap
-	•	End-to-end encryption for messages
-	•	Read receipts
-	•	Push notifications (desktop + mobile)
-	•	Group chats
-	•	User profile customization
-	•	Message deletion/editing
+## Roadmap
 
-⸻
-
-## Status
-
-This project demonstrates a fully production-ready real-time messaging system using modern full-stack principles. It is suitable for portfolio use, showcasing advanced knowledge of:
-	•	Authentication and security
-	•	Real-time WebSocket engineering
-	•	Scalable backend architecture
-	•	Optimistic UI patterns
-	•	Full TypeScript frontend + backend
-
-Perfect for interviews, portfolios, and demonstrating real-world engineering skills.
-
-chatify-yzqyj.sevalla.app/health
+- [ ] Read receipts
+- [ ] Message editing and deletion
+- [ ] Group chats
+- [ ] Push notifications
+- [ ] End-to-end encryption
+- [ ] User profile customization
