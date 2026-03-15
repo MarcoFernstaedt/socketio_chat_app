@@ -9,10 +9,10 @@ const ActiveTabSwitch: React.FC = () => {
     };
 
     return (
-        <div className="tabs tabs-boxed bg-transparent p-2 m-2">
+        <div className="tabs tabs-boxed bg-transparent p-1 md:p-2 m-1 md:m-2 w-full">
             <button
                 onClick={() => handleSwitch("chats")}
-                className={`tab ${activeTab === "chats"
+                className={`tab flex-1 text-sm md:text-base ${activeTab === "chats"
                     ? "bg-cyan-500/20 text-cyan-400"
                     : "text-slate-400"
                     }`}
@@ -22,7 +22,7 @@ const ActiveTabSwitch: React.FC = () => {
 
             <button
                 onClick={() => handleSwitch("contacts")}
-                className={`tab ${activeTab === "contacts"
+                className={`tab flex-1 text-sm md:text-base ${activeTab === "contacts"
                     ? "bg-cyan-500/20 text-cyan-400"
                     : "text-slate-400"
                     }`}

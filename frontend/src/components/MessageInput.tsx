@@ -67,14 +67,14 @@ const MessageInput: React.FC = () => {
     };
 
     return (
-        <div className="p-4 border-t border-slate-700/50">
+        <div className="p-2 md:p-4 border-t border-slate-700/50">
             {imagePreview && (
                 <div className="max-w-3xl mx-auto mb-3 flex items-center">
                     <div className="relative">
                         <img
                             src={imagePreview}
                             alt="preview image"
-                            className="w-20 h-20 object-cover rounded-lg border border-slate-700"
+                            className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-lg border border-slate-700"
                         />
                         <button
                             onClick={removeImage}
@@ -88,7 +88,7 @@ const MessageInput: React.FC = () => {
             )}
             <form
                 onSubmit={handleSendMessage}
-                className="max-w-3xl mx-auto flex space-x-4"
+                className="max-w-3xl mx-auto flex space-x-2 md:space-x-4"
             >
                 <input
                     type="text"
@@ -97,7 +97,7 @@ const MessageInput: React.FC = () => {
                         setText(e.target.value);
                         isSoundEnabled && playRandomKeyStrokeSound();
                     }}
-                    className="flex-1 bg-slate-800/50 border border-slate-700/50 rounded-lg py-2 px-4"
+                    className="flex-1 bg-slate-800/50 border border-slate-700/50 rounded-lg py-2 px-3 md:px-4 text-slate-200 placeholder-slate-400 text-sm md:text-base"
                     placeholder="Type your message"
                 />
 

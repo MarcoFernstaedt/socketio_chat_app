@@ -53,13 +53,13 @@ const ProfileHeader: React.FC = () => {
         selectedImage || authUser?.profilePic || "/avatar.png";
 
     return (
-        <div className="border-b border-slate-700/50 p-6">
+        <div className="border-b border-slate-700/50 p-3 md:p-6">
             <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
                     {/* AVATAR */}
                     <div className="avatar online">
                         <button
-                            className="group relative size-14 overflow-hidden rounded-full"
+                            className="group relative size-10 md:size-14 overflow-hidden rounded-full"
                             onClick={handleAvatarClick}
                             type="button"
                         >
@@ -84,7 +84,7 @@ const ProfileHeader: React.FC = () => {
 
                     {/* USERNAME & ONLINE TEXT */}
                     <div>
-                        <h3 className="max-w-[180px] truncate text-base font-medium text-slate-200">
+                        <h3 className="max-w-[100px] md:max-w-[180px] truncate text-sm md:text-base font-medium text-slate-200">
                             {authUser?.fullname ?? "User"}
                         </h3>
                         <p className="text-xs text-slate-400">Online</p>
@@ -92,14 +92,14 @@ const ProfileHeader: React.FC = () => {
                 </div>
 
                 {/* BUTTONS */}
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 md:gap-4">
                     {/* LOGOUT BUTTON */}
                     <button
                         className="text-slate-400 transition-colors hover:text-slate-300"
                         onClick={logout}
                         type="button"
                     >
-                        <LogOutIcon className="size-5" />
+                        <LogOutIcon className="size-4 md:size-5" />
                     </button>
 
                     {/* SOUND TOGGLE */}
@@ -117,9 +117,9 @@ const ProfileHeader: React.FC = () => {
                         type="button"
                     >
                         {isSoundEnabled ? (
-                            <VolumeIcon className="size-5" />
+                            <VolumeIcon className="size-4 md:size-5" />
                         ) : (
-                            <VolumeOffIcon className="size-5" />
+                            <VolumeOffIcon className="size-4 md:size-5" />
                         )}
                     </button>
                 </div>

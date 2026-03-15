@@ -43,13 +43,13 @@ const ChatContainer: React.FC = () => {
         <>
             <ChatHeader />
 
-            <div className="flex-1 overflow-y-auto px-6 py-8">
+            <div className="flex-1 overflow-y-auto px-3 md:px-6 py-4 md:py-8">
                 {/* LOADING */}
                 {isMessagesLoading && <MessagesLoadingSkeleton />}
 
                 {/* CHAT HISTORY */}
                 {!isMessagesLoading && hasMessages && selectedUser && (
-                    <div className="mx-auto max-w-3xl space-y-6">
+                    <div className="mx-auto max-w-3xl space-y-3 md:space-y-6">
                         {messages.map((msg) => {
                             const isOwnMessage =
                                 authUser != null && msg.senderId === authUser._id;
@@ -69,7 +69,7 @@ const ChatContainer: React.FC = () => {
                                             <img
                                                 src={msg.image}
                                                 alt="message attachment"
-                                                className="h-48 rounded-lg object-cover"
+                                                className="h-32 md:h-48 rounded-lg object-cover max-w-[200px] md:max-w-xs"
                                             />
                                         )}
 

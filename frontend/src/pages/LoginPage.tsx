@@ -31,11 +31,11 @@ const LoginPage: React.FC = () => {
 
     return (
         <div className="flex w-full items-center justify-center bg-slate-900 p-4">
-            <div className="relative h-[650px] w-full max-w-6xl md:h-[800px]">
+            <div className="relative h-auto w-full max-w-6xl md:h-[800px]">
                 <BorderAnimatedContainer>
                     <div className="flex w-full flex-col md:flex-row">
                         {/* FORM COLUMN - LEFT SIDE */}
-                        <div className="flex items-center justify-center p-8 md:w-1/2 md:border-r border-slate-600/30">
+                        <div className="flex items-center justify-center p-6 md:p-8 md:w-1/2 md:border-r border-slate-600/30">
                             <div className="w-full max-w-md">
                                 {/* HEADING TEXT */}
                                 <div className="mb-8 text-center">
